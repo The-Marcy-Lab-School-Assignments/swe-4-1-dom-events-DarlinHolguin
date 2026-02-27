@@ -39,7 +39,7 @@ But an error is thrown.
 
 1. The error identified in the **HTML** code above is a **TypeError**. To. be more specific the exact error you would get would be visible when inspecting the HTML and viewing the console, and you will see `TypeError: Cannot read properties of null (reading 'style')`.
 
-2. This error occurs because of the `<script>` tag being inside of the `<head>` element and **Javascript** tries to use a value that does not exist yet, so it essentially executes code **before** the browser is able to load in the head
+2. This error occurs because of the `<script>` tag being inside of the `<head>` element and **Javascript** tries to use a value that does not exist yet, so it essentially executes code **before** the browser is able to load in the head.
 
 3. To fix this is actually very simple, you simply would just have to remove/cut `<link rel="stylesheet" href="style.css" />` out of the `<head>` and replace/paste it at the bottom of the `<body>`, heres an example of how this would look-
 
@@ -88,6 +88,23 @@ When a user clicks the button, both `event.target` and `event.currentTarget` are
 
 **Your Answer:**
 
+When the user clicks the button,`event.target` refers to the actual button that was pressed, here because it delegates to the `<button>` because that is the element that is actually being clicked.
+
+`event.currentTarget` represents the `div id="button-container"`. This is logged onto the console due to **event bubbling**.
+
+Both `event.target` and `event.currentTarget` are different because they each serve a different purpose. Due to event bubbling is the reason as to why both are logged to the console. Event bubbling happens because when an event is taking place in a element, it doesn't just run directly on the element it actually travels up through the **DOM**. Below I will make a small diagram to represent how this process happens.
+
+### DOM Diagram Breakdown
+
+```
+Document
+  html
+    head
+    body
+      div#button-container
+        button (click begins here on the button, and event travels UP to div)
+```
+
 ## Question 3: Creating Elements Dynamically
 
 Look at the JavaScript code below that is attempting to create a product card dynamically and add it to the body.
@@ -122,6 +139,18 @@ document.body.append(productCard);
 However, when the page loads and the code is executed, the user isn't able to see the image, product name or product price. What is the issue with this code?
 
 **Your Answer:**
+
+The reason as to why when the page loads and code is executed users aren't able to see the image is because at the bottom of the code, `productImage`, `productName`, and `productPrice` aren't being appended.
+
+In order to fix this issue, the user would just have to append those new created elements below `document.body.append(productCard);` like shown below-
+
+### Syntax resolve
+
+```js
+productCard.append(productImage);
+productCard.append(productName);
+productCard.append(productPrice);
+```
 
 ## Question 4: Event Delegation and event.target.closest()
 
@@ -161,6 +190,10 @@ todoList.addEventListener("click", (event) => {
 2. Explain what the `event.target.closest('li')` method does and why it is essential to this approach.
 
 **Your Answer:**
+
+The name for this approach to event handling is called **event delegation**. Event delegation is a parent element handles events for its child elements using `event.target` in order to determine which element the event is happening for. An alternative for this would be adding `addEventListener()` to every individual child element, so if we had 100 child elements we would basically have to repeat this same process of adding that event listener to all 100 of those elements. This is why event delegation is a better approach, because it automatically does that for us when it bubbles up through elements.
+
+2. The method `event.target.closest('li')` starts at the element that was clicked and travels up the DOM until it finds the closest/nearest ancestor that matches the selector until it finds `li`. This is essential to this approach because it is useful for finding a parent container from a child element when it is clicked.
 
 ## Question 5: NodeList
 
