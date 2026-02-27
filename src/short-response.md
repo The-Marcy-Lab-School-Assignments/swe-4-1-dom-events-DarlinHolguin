@@ -26,7 +26,7 @@ Examine the HTML code below:
 In the `index.js` file, they have the code:
 
 ```js
-document.querySelector('#my-button').style.color = 'red';
+document.querySelector("#my-button").style.color = "red";
 ```
 
 But an error is thrown.
@@ -37,12 +37,39 @@ But an error is thrown.
 
 **Your Answer:**
 
+1. The error identified in the **HTML** code above is a **TypeError**. To. be more specific the exact error you would get would be visible when inspecting the HTML and viewing the console, and you will see `TypeError: Cannot read properties of null (reading 'style')`.
+
+2. This error occurs because of the `<script>` tag being inside of the `<head>` element and **Javascript** tries to use a value that does not exist yet, so it essentially executes code **before** the browser is able to load in the head
+
+3. To fix this is actually very simple, you simply would just have to remove/cut `<link rel="stylesheet" href="style.css" />` out of the `<head>` and replace/paste it at the bottom of the `<body>`, heres an example of how this would look-
+
+### Syntax example
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button Clicker</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Previous location of `<script>` element-->
+  </head>
+  <body>
+    <h1>Button Clicker</h1>
+    <button id="my-button">Click Me!</button>
+    <script src="index.js"></script>
+    <!--new fixed location of `<script>` element in line 62-->
+  </body>
+</html>
+```
+
 ## Question 2: event.target vs event.currentTarget
 
 Consider this HTML:
 
 ```html
-<div id='button-container'>
+<div id="button-container">
   <button>Click Me</button>
 </div>
 ```
@@ -50,8 +77,8 @@ Consider this HTML:
 And this JavaScript:
 
 ```js
-const div = document.querySelector('#button-container');
-div.addEventListener('click', (event) => {
+const div = document.querySelector("#button-container");
+div.addEventListener("click", (event) => {
   console.log(event.target);
   console.log(event.currentTarget);
 });
@@ -67,10 +94,10 @@ Look at the JavaScript code below that is attempting to create a product card dy
 
 ```js
 const product = {
-  name: 'iPhone 17',
+  name: "iPhone 17",
   price: 1099.99,
-  img: './images/iphone17.png'
-}
+  img: "./images/iphone17.png",
+};
 
 /* Desired structure: 
 <div>
@@ -80,10 +107,10 @@ const product = {
 </div>
 */
 
-const productCard = document.createElement('div');
-const productImage = document.createElement('img');
-const productName = document.createElement('h3');
-const productPrice = document.createElement('p');
+const productCard = document.createElement("div");
+const productImage = document.createElement("img");
+const productName = document.createElement("h3");
+const productPrice = document.createElement("p");
 
 productImage.src = product.img;
 productName.textContent = product.name;
@@ -96,7 +123,6 @@ However, when the page loads and the code is executed, the user isn't able to se
 
 **Your Answer:**
 
-
 ## Question 4: Event Delegation and event.target.closest()
 
 Consider this HTML:
@@ -104,16 +130,16 @@ Consider this HTML:
 ```html
 <ul id="todo-list">
   <li id="todo-1">
-    <p class='description'>Walk the dog</p>
-    <p class='is-complete'>✅</p>
+    <p class="description">Walk the dog</p>
+    <p class="is-complete">✅</p>
   </li>
   <li id="todo-2">
-    <p class='description'>Take out the trash</p>
-    <p class='is-complete'>❌</p>
+    <p class="description">Take out the trash</p>
+    <p class="is-complete">❌</p>
   </li>
   <li id="todo-3">
-    <p class='description'>Wash the dishes</p>
-    <p class='is-complete'>❌</p>
+    <p class="description">Wash the dishes</p>
+    <p class="is-complete">❌</p>
   </li>
 </ul>
 ```
@@ -121,13 +147,13 @@ Consider this HTML:
 And this JavaScript:
 
 ```js
-const todoList = document.querySelector('#todo-list');
-todoList.addEventListener('click', (event) => {
-  const clickedLi = event.target.closest('li');
+const todoList = document.querySelector("#todo-list");
+todoList.addEventListener("click", (event) => {
+  const clickedLi = event.target.closest("li");
 
   if (!clickedLi) return;
 
-  clickedLi.querySelector('.is-complete').textContent = "✅";
+  clickedLi.querySelector(".is-complete").textContent = "✅";
 });
 ```
 
